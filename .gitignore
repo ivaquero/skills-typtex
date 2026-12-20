@@ -1,0 +1,16 @@
+# General
+.DS_Store
+
+# Thumbnails
+._*
+
+.workbuddy
+.review-tmp
+articles
+performance
+reviews
+*.pyc
+.venv
+__pycache__
+.ruff_cache
+.rumdl_cache
