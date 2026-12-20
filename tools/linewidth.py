@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """量「显示宽度超线」的正文行。
 
-口径（与 docs/skill-review.md 附录一致）：
+口径：
 - 显示宽度按 `unicodedata.east_asian_width`，`W` / `F` 记 2 列，其余记 1 列。
 - 排除：表格行（首个非空字符为 `|`）、围栏与代码块内部、YAML frontmatter。
 - 默认线宽 120。
@@ -22,7 +22,6 @@ DEFAULT_WIDTH = 120
 DEFAULT_GLOBS = (
     "*/SKILL.md",
     "*/references/*.md",
-    "docs/*.md",
     "README.md",
 )
 
