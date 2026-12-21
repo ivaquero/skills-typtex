@@ -1,72 +1,116 @@
 # typst-tex-skills
 
-Typst / LaTeX 相关的一组建模与排版 Agent Skill，自 [skills](https://github.com/ivaquero/skills) 仓库按主题剥离而来（2026-12-21）。
+English | [简体中文](README.zh.md)
 
-每个 skill 都是自包含的包：一份按需加载的 `SKILL.md`，外加 `scripts/`（确定性代码）、`references/`（长文档，按需读取）和 `assets/`（模板与夹具，永不进入上下文）。`SKILL.md` frontmatter 里的 `name` 必须等于目录名，否则不会被加载。
+A collection of Agent Skills for modeling and typesetting with Typst and LaTeX.
 
-## 目录
+Each skill is a self-contained package: a `SKILL.md` loaded on demand, plus `scripts/` (deterministic code), `references/` (long-form documents, read on demand), and `assets/` (templates and fixtures, never loaded into context). The `name` in the `SKILL.md` frontmatter must equal the directory name; otherwise the skill will not be loaded.
 
-| 分组     | Skill                       | 一句话                                  |
-| :------- | :-------------------------- | :-------------------------------------- |
-| 项目规范 | [`tex-doc`](#tex-doc)       | LaTeX 数学公式：环境、括号、记号        |
-| 项目规范 | [`typ-book`](#typ-book)     | Typst 通用：资源、长句、typstyle        |
-| 项目规范 | [`typ-slide`](#typ-slide)   | touying 幻灯片：骨架、分栏、字形、复核  |
-| 工具     | [`typ2drawio`](#typ2drawio) | Typst 讲义批量生成 draw.io 思维导图     |
-| 工具     | [`typ2marimo`](#typ2marimo) | Typst 章节转 marimo notebook 并逐层校验 |
-| 工具     | [`tex2typ`](#tex2typ)       | LaTeX 版式复刻为 Typst，编译→测量→校准  |
+## Contents
 
-## 安装 skill
+| Group     | Skill                       | Summary                                                        |
+| :-------- | :-------------------------- | :------------------------------------------------------------- |
+| Reference | [`tex-doc`](#tex-doc)       | LaTeX math: environments, delimiters, notation                 |
+| Reference | [`typ-book`](#typ-book)     | Typst general: assets, long lines, typstyle                    |
+| Reference | [`typ-slide`](#typ-slide)   | touying slides: skeleton, columns, glyphs, review              |
+| Tool      | [`typ2drawio`](#typ2drawio) | Batch-generate draw.io mind maps from Typst handouts           |
+| Tool      | [`typ2marimo`](#typ2marimo) | Convert Typst chapters to marimo notebooks with layered checks |
+| Tool      | [`tex2typ`](#tex2typ)       | Replicate LaTeX layout in Typst: compile → measure → calibrate |
 
-把包放到 WorkBuddy 会扫描的目录即可生效：
+## Installing a skill
+
+Place the package in a directory scanned by WorkBuddy and it takes effect:
 
 ```bash
-cp -r <skill> ~/.workbuddy/skills/<skill>            # 用户级，所有项目可用
-cp -r <skill> <project>/.workbuddy/skills/<skill>    # 项目级，仅该仓库可用
+cp -r <skill> ~/.workbuddy/skills/<skill>            # user-level, available in all projects
+cp -r <skill> <project>/.workbuddy/skills/<skill>    # project-level, available in that repository only
 ```
 
-### 用 npx 安装
+### Install with npx
 
 ```bash
 npx skills add <owner>/<repo>@<skill-name> -g -y
 ```
 
-`typ2drawio` 等包的硬约束与公共约定（目录名、`SKILL.md` 的 `name`、接入名三者一致）见各包 `SKILL.md`。
+Hard constraints and shared conventions of packages such as `typ2drawio` (the directory name, the `SKILL.md` `name`, and the registration name must be identical) are documented in each package's `SKILL.md`.
 
-## 包说明
+## Package details
 
 ### tex-doc
 
-LaTeX 数学公式的写法规范。写、改、审查公式时套用——覆盖行内与独立公式、多行推导、矩阵与行列式、方程组与分段函数、括号尺寸、转置/极限/argmin 记号、正体粗体斜体字体命令；落笔后用 `scripts/check_style.py` 复查；`--selfcheck` 会把脚本规则表与 `SKILL.md` 的规则表双向核对。
+Style rules for writing LaTeX math. Apply them when writing, editing, or reviewing formulas — covering inline and display math, multi-line derivations, matrices and determinants, systems of equations and piecewise functions, delimiter sizing, transpose / limit / argmin notation, and roman, bold, and italic font commands. After writing, re-check with `scripts/check_style.py`; `--selfcheck` cross-checks the script's rule table against the rule table in `SKILL.md` in both directions.
 
 ### typ-book
 
-编写与修改 Typst 讲义与书稿的通用规则：代码 / 图片 / 数据三类外部文件的存放位置与 `read()` / `image()` / `csv()` 引入方式，特殊字符字形，长句不切分，phonokit 语音图表，typstyle 格式化与书稿 qooklet 差异。幻灯片（deck）规则改用 `typ-slide`。
+General rules for writing and editing Typst handouts and books: where to store code, image, and data assets and how to include them via `read()`, `image()`, and `csv()`; special-character glyphs; keeping long sentences unsplit; phonokit phonetic charts; typstyle formatting; and differences from qooklet for book manuscripts. For slide (deck) rules, use `typ-slide` instead.
 
 ### typ-slide
 
-编写与修改 touying-quick 幻灯片的规则：形态判定 → 骨架照抄 → 分栏 → 字形 / 密表 → 编译复核；含 touying-quick 与 theorion 导出符号、单页容量与整页图复核。通用资源规则与书稿排版见 `typ-book`。
+Rules for writing and editing touying-quick slides: identify the form → copy the skeleton → split columns → glyphs and dense tables → compile and review; covers touying-quick and theorion exported symbols, per-page capacity, and full-page figure review. General asset rules and book typesetting are covered in `typ-book`.
 
 ### typ2drawio
 
-把一批 Typst 讲义 `vNN*.typ` 按四向放射式概念图版式批量生成为可编辑的 draw.io `.drawio` 思维导图，并按教案 docx 编号对齐文件名；含结构、编号、噪声、重叠校验与预览。
+Batch-generate editable draw.io `.drawio` mind maps from a set of Typst handout files `vNN*.typ` using a four-way radial concept-map layout, with file names aligned to the numbering in the lesson-plan docx; includes structure, numbering, noise, and overlap checks plus previews.
 
 ### typ2marimo
 
-把 Typst 章节文件 `.typ` 转换成 marimo notebook `.py`，支持多章整合、公式 / 定义 / 插图 / 代码块迁移、变量冲突修复，并适配 marimo-book 成书。
+Convert Typst chapter files `.typ` into marimo notebooks `.py`, supporting multi-chapter merging, migration of formulas, definitions, figures, and code blocks, variable-conflict fixes, and adaptation to marimo-book publishing.
 
 ### tex2typ
 
-把 LaTeX 版式文档（`.tex` / `.cls` / `.sty`，附参考 PDF）严格复刻成 Typst（`.typ`）：编译 → 纯标准库提取 PDF 版面 → 逐 span 比对 → 线性修正常量；含模板化、自适应检验与数值精度收敛。
+Faithfully replicate a LaTeX document (`.tex` / `.cls` / `.sty`, with a reference PDF) in Typst (`.typ`): compile → extract PDF layout using the standard library only → span-by-span comparison → linear correction of constants; includes templating, adaptive checks, and convergence to numerical precision.
 
-## 门禁
+## Design
 
-本仓库自带独立门禁（不依赖其他仓库）：
+Every package follows five shared conventions:
 
-```bash
-python tools/verify_all.py        # 包自检 + ruff + ty + 篇幅门槛 + rumdl + 行尾 + 表格，末尾汇总
-python tools/tokencheck.py --top  # 5000 token / 500 行软门槛
-python tools/eolcheck.py          # 行尾一致性
-python tools/tablecheck.py <md 路径>  # 表格列宽对齐
+1. **Self-contained packages.** A skill is a directory that can be copied anywhere and still works: `SKILL.md` is the entry point, `scripts/` holds deterministic code, `references/` holds long-form documents, and `assets/` holds fixtures. The directory name, the `name` in `SKILL.md` frontmatter, and the registration name must be identical.
+2. **Progressive disclosure.** Only `SKILL.md` is loaded when a skill triggers. `references/` is read on demand, one file at a time; `assets/` never enters the context and exists solely as input to self-checks. `SKILL.md` stays within a soft budget of 5000 tokens / 500 lines.
+3. **Deterministic scripts, standard library only.** Generation, measurement, and verification are Python scripts with no third-party dependencies, runnable offline. The agent handles judgment; scripts handle everything that must be repeatable.
+4. **Explicit completion criteria.** Every workflow step ends with a checkable criterion (exit code 0, zero overlaps, matching counts), and each package lists known pitfalls and degradation paths for missing tools.
+5. **Verification of both artifacts and documentation.** Every package ships a self-check entry (`selfcheck.py`, or `check_style.py --selfcheck` for `tex-doc`) that cross-checks code against the rule tables in `SKILL.md`, runs fixture round-trips, and keeps external rule files in sync. `tools/verify_all.py` discovers packages by scanning for `SKILL.md` and layers lint, size, line-ending, and table gates on top.
+
+```mermaid
+flowchart TB
+    subgraph PKG["Skill package (self-contained directory)"]
+        SKILL["SKILL.md<br/>entry: rules, steps, completion criteria, pitfalls"]
+        REF["references/*.md<br/>long-form docs, read on demand"]
+        SCR["scripts/*.py<br/>deterministic code, stdlib only, offline"]
+        AST["assets/<br/>fixtures for self-checks"]
+    end
+    AGENT["Agent context<br/>loads SKILL.md on trigger"] -.->|"reads on demand"| REF
+    AGENT -->|"runs"| SCR
+    SCR -->|"reads"| AST
+    SCR -->|"verifies"| OUT["Deliverables<br/>.typ · .tex · .drawio · .py"]
+    AGENT -->|"applies rules and steps"| OUT
+    CHECK["selfcheck / verify_all.py"] -->|"doc ↔ code consistency"| PKG
 ```
 
-改动 `.md` 后同时跑 `rumdl check` 与 `rumdl fmt --check`；改动表格后先 `python tools/tablefix.py --write <路径>` 再复检。
+Skill types and the generic workflow loop:
+
+| Type                       | Packages                                           | Governs                                        |
+| :------------------------- | :------------------------------------------------- | :--------------------------------------------- |
+| Hybrid (rules + procedure) | `tex-doc`, `typ-book`                              | Hard rule tables plus an ordered procedure     |
+| Workflow                   | `typ-slide`, `typ2drawio`, `typ2marimo`, `tex2typ` | Fixed steps from input to verified deliverable |
+
+```mermaid
+flowchart LR
+    IN["Input<br/>classify form, confirm criteria"] --> GEN["Generate<br/>scripts or rules"]
+    GEN --> VER["Verify<br/>scripts + self-check, exit code 0"]
+    VER -->|"findings"| FIX["Fix<br/>follow pitfalls"]
+    FIX --> VER
+    VER -->|"clean"| OUT["Deliver<br/>artifacts + preview / report"]
+```
+
+## Gates
+
+This repository ships its own standalone gates (with no dependency on other repositories):
+
+```bash
+python tools/verify_all.py        # package self-checks + ruff + ty + size threshold + rumdl + EOL + tables, summary at the end
+python tools/tokencheck.py --top  # 5000-token / 500-line soft threshold
+python tools/eolcheck.py          # line-ending consistency
+python tools/tablecheck.py <md path>  # table column alignment
+```
+
+After editing `.md` files, also run `rumdl check` and `rumdl fmt --check`; after editing tables, run `python tools/tablefix.py --write <path>` first, then re-check.
