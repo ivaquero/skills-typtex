@@ -54,6 +54,7 @@ description: 编写或修改 touying-quick 幻灯片（deck）时使用。规定
   touying-quick 自己补这三类页，对不上就是某页被自动拆开。骨架全文与页数账见 `references/deck-layout.md`。
 - **一句式的教学提示用 `note[...]`**，危险 / 易错点用 `warning[...]` / `caution[...]`。
 - **`#tip[...]` 默认外面包一层 `#[ … ]`，块首写 `#set text(size: 14pt)`**，不要裸写 `#tip[...]`。
+- **代码块一律用裸三反引号围栏**（标 `python` 等语言，由 `code-block-style` 统一带行号），**不要用 `#code(...)` 包内联围栏再取 `.text`** —— 那会多套灰底圆角框，与裸围栏风格不一致。短片段内联写裸围栏，长脚本落盘后用 `#code(read("python/vNN_*.py"))`；原本是裸围栏的 `read()` 用 `#raw(read(...), lang: "python", block: true)` 保住原样式，不要套 `#code`。
 
 ## 分栏块：裸 `columns()` + `#colbreak()`；块内有有序列表的例外
 
@@ -195,6 +196,7 @@ python code/check_example_fit.py --margin 60      # 只列余量 < 60pt 的
 - [ ] `#columns()[]` 的内容块首行有 `#set text(size: 18pt)`（书稿仓库、以及正文档就是默认字号的 deck 都不写）
 - [ ] 摘壳后图片百分比已按新基准重新标定；整页图用 `height`、栏内图用 `width`
 - [ ] 每个 `#tip[...]` 都外包 `#[ … ]`，且里面写了 `#set text(size: 14pt)`
+- [ ] 代码块用裸围栏，没有 `#code(...)` 包内联围栏再取 `.text` 的写法
 - [ ] 改了**被 `read()` 引用**的 `.py`（哪怕只动注释）后，已重编译该 deck 并逐份比对页数 ——
       代码块按**列宽**折行，英文注释同义改写后常比中文更长（CJK 占 2 列），会撑高代码块并触发拆页
 - [ ] 同一文件的多页改动是**顺序编辑或整文件重写**（并行 Edit 会静默丢页）
